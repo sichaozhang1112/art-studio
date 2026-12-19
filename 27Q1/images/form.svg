@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 300">
+<defs>
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" stitchTiles="stitch"/></filter>
+  <pattern id="ruled" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0v10" stroke="#171715" stroke-width="3"/></pattern>
+</defs>
+<rect width="450" height="300" fill="#ede4ce"/><path fill="#c1a372" d="M0 226 190 0h66L0 300Z"/>
+<circle cx="274" cy="124" r="117" fill="#df4624"/><path d="M93 290 148 9 279 290Z" fill="#132d57" style="mix-blend-mode:multiply"/>
+<path fill="url(#ruled)" d="M304 0h146v300H230z"/>
+<path stroke="#222" stroke-width="14" d="m-10 195 476 94"/><path stroke="#222" fill="none" d="M68 16v299m-4-157 305-38M268 0l16 300"/>
+<rect width="450" height="300" filter="url(#grain)" opacity=".30" style="mix-blend-mode:multiply"/>
+</svg>
