@@ -8,7 +8,7 @@ const html=read('tree.html')
 const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>read(m[1]))
 const ui=scripts.pop()
 const setup=ui.slice(0,ui.indexOf('const canvas='))
-const data=runInNewContext([...scripts,setup,'({branches,groups,leaves,leads,seminars,byName,lookup,catalogs,figure,choices,overviews,levels})'].join(';\n'),{URL,Blob})
+const data=runInNewContext([...scripts,setup,'({branches,groups,leaves,leads,seminars,byName,lookup,catalogs,figure,choices,overviews,levels,works,recordings,films,artworkModes})'].join(';\n'),{URL,Blob})
 
 test('Research questions stay reachable by name, object and URL without ambiguous anchors',()=>{
   const {branches,groups,leaves,byName,lookup}=data
@@ -58,6 +58,41 @@ test('Every visible branch, topic and reading has a real image or a labeled orig
     assert.ok(images.size>1,'Missing visual distinction in '+g.name)
   }
 })
+test('Every leaf has a work source and preserves access to its original cover',()=>{
+  const {works,leaves,artworkModes,figure}=data
+  assert.equal(Object.keys(works).length,leaves.length)
+  for(const node of leaves) {
+    const [title,link,provider,file,credit,source]=works[node.id]
+    assert.ok(title.trim()&&provider.trim(),node.id)
+    assert.equal(new URL(link).protocol,'https:',node.id)
+    assert.doesNotMatch(link,/google\.com\/search|bing\.com\/search|xsec_token/i)
+    if(file){
+      assert.match(file,/^(tree\/art|27Q1\/images)\//)
+      assert.ok(credit.trim()&&statSync(new URL('../'+file,import.meta.url)).size>500,node.id)
+      if(source)assert.equal(new URL(source).protocol,'https:')
+    }
+    const modes=artworkModes(node).map(([m])=>m)
+    assert.notEqual(modes[0],'cover')
+    if(file!==figure(node)[0])assert.ok(modes.includes('cover'),node.id)
+  }
+})
+
+test('Films, tracks and interactive pieces remain playable from the selected work',()=>{
+  const {recordings,films,artworkModes,lookup}=data
+  for(const [id,[file,credit,href]] of Object.entries(recordings)){
+    assert.equal(artworkModes(lookup.get(id))[0][0],'recording')
+    assert.equal(new URL(href).protocol,'https:')
+    assert.ok(credit&&statSync(new URL('../'+file,import.meta.url)).size>10000)
+  }
+  for(const id of Object.keys(films)){
+    assert.equal(artworkModes(lookup.get(id))[0][0],'film')
+    for(const suffix of ['.mp4','-still.jpg'])assert.ok(statSync(new URL('art/media-works/'+id+suffix,import.meta.url)).size>1000)
+  }
+  for(const id of ['b11g1l0','b11g1l1','b11g2l0','b11g6l0']){
+    assert.equal(artworkModes(lookup.get(id))[0][0],'study')
+  }
+})
+
 test('The hosted tree uses no private note or social account links',()=>{
   assert.doesNotMatch([html,...scripts,ui].join('\n'),/notion\.(com|so)\/|xiaohongshu\.com|shimo\.im|\/Users\/|private\/profile\.js|xsec_token/i)
 })

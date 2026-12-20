@@ -64,7 +64,7 @@ const crowns=branches.map((b,i)=>{
     g.leaves.forEach(([name,work,question],k)=>{
       const dense=g.leaves.length>6
       const [a,b]=position(k,g.leaves.length,g.leaves.length>4?3:2,19.35,dense?14.1:18.2)
-      const leaf=addNode(group.id+'l'+k,name,group,gx+a,gy+b,{type:'leaf',work,question,i,j,k,dense})
+      const leaf=addNode(group.id+'l'+k,name,group,gx+a,gy+b,{type:'leaf',work,question,i,j,k,dense,alias:works[group.id+'l'+k][0]})
       leaves.push(leaf)
       group.items.push(leaf)
       byName.set(name,leaf)
@@ -229,9 +229,10 @@ function stem(parent,n) {
   const [x,y]=point(parent),[u,v]=point(n)
   const base=y+view.z*(n.type==='leaf'?21:83)
   const w=Math.min(3,size(n)/76)
-  const slope=(v-base)*.42, dx=(u-x)*.22
-  const d=`M${x} ${base} C${x+dx*.18} ${base+slope} ${u-dx} ${v-slope} ${u} ${v}`
-  return `<path d="${d}" stroke-width="${w+1.8}" stroke="#faf5df"/><path d="${d}" stroke-width="${w}" stroke="#5c6545"/>`
+  const dx=u-x, h=v-base
+  const d=`M${x} ${base} C${x+dx*.06} ${base+h*.43} ${u-dx*.24} ${base+h*.51} ${u} ${v}`
+  return `<path d="${d}" stroke="#f7f4e9" stroke-width="${w+2}"/><path d="${d}" stroke="#425a47" stroke-width="${w*.72}"/>
+    <circle cx="${x}" cy="${base}" r="${w*1.95}" fill="#b34926" stroke="#f7f4e9"/>`
 }
 function paint() {
   view.z=clamp(view.z,fit,32)
@@ -246,7 +247,7 @@ function paint() {
   const weights=[1-twigs,twigs-leavesIn,leavesIn,twigs]
   const oak=$('#oak')
   oak.style.transform=`translate(${W/2-view.x*z}px, ${H/2-view.y*z}px) scale(${z})`
-  oak.style.opacity=String(spread?1-.78*clamp((z/fit-1)/6,0,1):1-.60*twigs-.20*leavesIn)
+  oak.style.opacity=String(spread?1-.78*clamp((z/fit-1)/6,0,1):1-.79*twigs-.16*leavesIn)
   const visible=new Set()
   let paths=''
   for(const [depth,weight] of weights.entries()) {
@@ -349,6 +350,7 @@ function focusNode(n,fromSearch=false) {
   else showCard(n)
 }
 function hideCard(){
+  if(active)stopMedia()
   viewer.hidden=true
   if(active)shown.get(active)?.classList.remove('picked')
   active=null
@@ -374,22 +376,24 @@ function showCard(n) {
   const parent=n.parent
   const peers=g?choices.filter(c=>c.anchors.includes(n.name)):n.anchors.map(a=>byName.get(a)).filter(Boolean)
   viewer.classList.toggle('left',point(n)[0]>W*.51)
-  viewer.innerHTML=`<div class="preview">
+  viewer.innerHTML=`${g?workHeader(n):`<div class="preview">
       <button class="big" aria-label="放大或还原图像">${image(n)}</button>
       <button class="close" aria-label="收起图像">×</button>
     </div>
-    ${credit(figure(n))}
+    ${credit(figure(n))}`}
     <div class="paper">
       <div class="caption">${esc(parent.name)} <button data-save="${n.id}" aria-label="选题" aria-pressed="${saved.has(n.id)}">${icon('star')}<span>${saved.has(n.id)?'已选':'选入'}</span></button></div>
       <h2>${esc(n.name)}</h2>
-      <strong>${esc(n.work)}</strong>
+      ${!g||works[n.id][0]!==n.work?`<strong>${esc(n.work)}</strong>`:''}
+      ${g?'':workStrip(peers)}
       <p>${esc(n.question)}</p>
       ${n.contrast?`<p>${esc(n.contrast)}</p>`:''}
       ${g?`<p class="lens">${esc(g.lens)}</p>`:''}
       <div class="ref">${g?'专题资料':n.type==='seminar'?'课程参照':''} ${(n.source||g?.source)?external(...(n.source||g.source)):''}</div>
-      ${peers.length?`<h3>${g?'相关题目':'关联作品'}</h3><div class="rows">${row(peers)}</div>`:''}
+      ${g&&peers.length?`<h3>相关题目</h3><div class="rows">${row(peers)}</div>`:''}
     </div>
     <div class="step"><button data-step="-1">← 上一幅</button><small>${parent.items.indexOf(n)+1} / ${parent.items.length}</small><button data-step="1">下一幅 →</button></div>`
+  if(g)displayMode(n,artworkModes(n)[0][0])
   viewer.hidden=false
   viewer.classList.remove('expanded')
   viewer.scrollTop=0
@@ -429,7 +433,7 @@ function showMenu(type) {
     const current=[...shown.keys()].filter(n=>n.type!=='root'&&shown.get(n).tabIndex===0)
     results.innerHTML=`<div class="menuTitle"><b>当前画面 · 图版出处</b><button data-dismiss aria-label="收起">×</button></div>
     <div class="rows sources">${current.map(n=>`<div class="attribution">${image(n).replace('<img ','<img loading="lazy" ')}<div><b>${esc(subject(n))}</b>${credit(figure(n))}</div></div>`).join('')}
-    <p>橡树为 AI 绘制的植物插图。原创示意图为程序生成，供理解研究主题。对照或旁读图的题名按实际取图标注，缩略图采用局部取景。中文研讨题为自拟，课程编号与原名来自各校研究生目录。</p></div>`
+    <p>这里列的是树上封面。橡树由 AI 绘制。打开细目后，图版与录音另附出处。标有「延伸」的是用来讨论该问题的其他作品。影片为无声转码，录音转为 AAC。原创示意图与互动小品由程序生成。中文研讨题为自拟。</p></div>`
     results.hidden=false
     return
   }
@@ -439,7 +443,7 @@ function showMenu(type) {
       .sort((a,b)=>Number(b.name.includes(tokens[0]))-Number(a.name.includes(tokens[0])))
   $('#saved').setAttribute('aria-expanded',picks)
   results.hidden=false
-  const writing=picks&&items.length?items.map(n=>`## ${n.name}\n\n${n.work}\n\n${n.question}`).join('\n\n'):''
+  const writing=picks&&items.length?items.map(n=>`## ${n.name}\n\n${n.work}\n\n${n.question}${works[n.id]?'\n\n['+works[n.id][0]+']('+works[n.id][1]+')':''}`).join('\n\n'):''
   results.innerHTML=`<div class="menuTitle"><b>${picks?'选题夹':'匹配'} · ${items.length}</b>
   ${writing?`<a download="我的选题.md" href="data:text/markdown;charset=utf-8,${encodeURIComponent(writing)}">导出 ↓</a>`:''}
   <button data-dismiss aria-label="收起">×</button></div>
@@ -515,6 +519,7 @@ document.addEventListener('click',e=>{
   const {id,find,save,step:amount}=btn.dataset
   if(id&&(!canvas.contains(btn)||!e.detail))focusNode(lookup.get(id))
   if(find)focusNode(lookup.get(find),true)
+  if(btn.dataset.mode&&active)displayMode(active,btn.dataset.mode)
   if(save)toggle(lookup.get(save))
   if(amount)step(+amount)
   if(btn.hasAttribute('data-home'))reset()
