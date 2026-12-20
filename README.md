@@ -1,8 +1,25 @@
 # art-studio
 
-**艺术自修室**是一套面向初学者的中文艺术自学教材。2027 年用四个学季，从观察、材料和批评走到独立创作与微展。
+## [艺术树 · 研究选题地图](https://sichaozhang1112.github.io/art-studio/tree.html)
 
-[打开教材](https://sichaozhang1112.github.io/art-studio/) · [周课表](https://sichaozhang1112.github.io/art-studio/#schedule) · [当代现场](https://sichaozhang1112.github.io/art-studio/#now) · [方向图鉴](https://sichaozhang1112.github.io/art-studio/#fields)
+先选问题，暂不排课。全树有 13 个分支、140 个专题和 682 个研究入口。每个入口列出一个具体案例和一个问题。专题附学术资料、创作者或馆藏入口。
+
+- [七条跨分支线索](https://sichaozhang1112.github.io/art-studio/tree.html#map)连起知觉、测量、生成、时间、行动、记忆和材料。
+- [细目索引](https://sichaozhang1112.github.io/art-studio/tree.html#index)按地域与时代、审美和理论、媒介、研究方法等展开。可搜索艺术家、作品、方向与关键词，也可打开全景长图下载 SVG。
+- [18 门候选研讨课](https://sichaozhang1112.github.io/art-studio/tree.html#seminars)以独立选题连接研究方向。英文课名与编号参照 [UC San Diego 视觉艺术](https://catalog.ucsd.edu/courses/VIS.html)、[UC San Diego 音乐](https://catalog.ucsd.edu/courses/MUS.html)和[伊利诺伊大学艺术史](https://catalog.illinois.edu/courses-of-instruction/arth/)。中文题目和问题是本项目拟定的，不表示某季正式开课。
+- [选题夹](https://sichaozhang1112.github.io/art-studio/tree.html#saved)在当前浏览器保存选择，可导出 Markdown。离线使用时用浏览器打开 `tree.html`。
+
+艺术史的分期和类别存在争议。这份索引有取舍，相邻与交叉关系供选题使用，不能据此断言影响或继承。
+
+### 图版与校验
+
+七张题图在浏览器内生成。分支旁读图版可点击放大，作品信息附在图下。新增开放图像取自大都会博物馆的[王翚及助手](https://www.metmuseum.org/art/collection/search/49156)、[《列王纪》插页](https://www.metmuseum.org/art/collection/search/452117)、[梵高](https://www.metmuseum.org/art/collection/search/436535)、[德加](https://www.metmuseum.org/art/collection/search/436141)与[希腊陶缸](https://www.metmuseum.org/art/collection/search/247377)馆藏。运行 `node --test tree/map.test.mjs` 检查索引、关联和私有来源隔离。
+
+## 旧版季度资料
+
+原课程、作业和本地学习档案保留原来的入口。
+
+[打开旧版教材](https://sichaozhang1112.github.io/art-studio/#home) · [周课表](https://sichaozhang1112.github.io/art-studio/#schedule) · [当代现场](https://sichaozhang1112.github.io/art-studio/#now) · [方向图鉴](https://sichaozhang1112.github.io/art-studio/#fields)
 
 | 学季 | 任务 | 完成情况 |
 | --- | --- | --- |

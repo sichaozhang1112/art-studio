@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>艺术树 · 艺术研究选题地图</title>
+<link rel="stylesheet" href="tree/map.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#map"><svg viewBox="-22 -22 44 44" width="43" height="43" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M0 20V-6M0 14Q-17 10-18-5M0 14Q17 10 18-5M0 6Q-10 1-10-12M0 6Q10 1 10-12"/></g><g fill="currentColor"><circle cx="-18" cy="-5" r="2.8"/><circle cx="18" cy="-5" r="2.8"/><circle cx="-10" cy="-12" r="2.8"/><circle cx="10" cy="-12" r="2.8"/></g><circle cy="-14" r="5.5" fill="#d74824"/></svg>艺术树 <span>ATLAS<br>OF ART</span></a>
+  <nav><a href="#map">全树</a><a href="#index">细目索引</a><a href="#seminars">研讨课</a><a href="#saved">选题夹 <span id="total">0</span></a></nav>
+  <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="搜索全树" placeholder="搜方向、作品、艺术家"></label>
+</header>
+<main id="workspace">
+  <section class="map">
+    <div class="tools"><div id="crumbs"></div><button id="showall" title="将全树细目排进一幅可缩放大图">全景长图 ↗</button></div>
+    <div id="diagram"></div>
+    <div class="legend"><span>历史与风格</span><span>审美与批评</span><span>媒介与技艺</span><span>时空与系统</span><span>◆ 研究线索</span></div>
+  </section>
+  <aside id="read" tabindex="-1"></aside>
+</main>
+<footer><span id="stats"></span><div><a href="#about">范围与来源</a>　 ·　 <a href="index.html#home">旧版季度教材 ↗</a></div></footer>
+<dialog id="picture"><div class="bar"><b>分支旁读图版</b><button aria-label="关闭图版">×</button></div><figure></figure></dialog>
+<dialog id="poster"><div class="bar"><b>全景长图</b><button id="smaller" aria-label="缩小">−</button><button id="bigger" aria-label="放大">＋</button><a id="download" download="艺术树.svg">下载 SVG ↓</a><button id="close" aria-label="关闭">×</button></div><div class="pan"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请在浏览器启用 JavaScript，或直接打开项目中的艺术树全景图。</noscript>
+<script src="tree/history.js"></script>
+<script src="tree/styles.js"></script>
+<script src="tree/aesthetics.js"></script>
+<script src="tree/forms.js"></script>
+<script src="tree/time.js"></script>
+<script src="tree/computation.js"></script>
+<script src="tree/site.js"></script>
+<script src="tree/paths.js"></script>
+<script src="tree/art/sources.js"></script>
+<script src="tree/plates.js"></script>
+<script src="tree/map.js"></script>
+</body></html>
