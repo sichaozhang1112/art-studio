@@ -1,4 +1,4 @@
-import {readFileSync} from 'node:fs'
+import {readFileSync,statSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
@@ -7,22 +7,23 @@ const read = name => readFileSync(new URL('../'+name,import.meta.url),'utf8')
 const html=read('tree.html')
 const scripts=[...html.matchAll(/<script src="([^"]+)"/g)].map(m=>read(m[1]))
 const ui=scripts.pop()
-const setup=ui.slice(0,ui.indexOf('const panel='))
-const data=runInNewContext([...scripts,setup,'({branches,groups,leaves,leads,seminars,byName,lookup,catalogs})'].join(';\n'),{window:{}})
+const setup=ui.slice(0,ui.indexOf('const canvas='))
+const data=runInNewContext([...scripts,setup,'({branches,groups,leaves,leads,seminars,byName,lookup,catalogs,figure,choices,overviews,levels})'].join(';\n'),{URL,Blob})
 
 test('Research questions stay reachable by name, object and URL without ambiguous anchors',()=>{
   const {branches,groups,leaves,byName,lookup}=data
   assert.equal(new Set(branches.map(b=>b.name)).size,branches.length)
   assert.equal(new Set(groups.map(g=>g.name)).size,groups.length)
   assert.equal(byName.size,leaves.length)
-  assert.equal(lookup.size,branches.length+groups.length+leaves.length)
+  assert.equal(lookup.size,data.overviews.length+groups.length+leaves.length+data.choices.length)
   for(const g of groups) {
     assert.ok(g.lens && g.source[0] && g.items.length,g.name)
     assert.equal(new URL(g.source[1]).protocol,'https:')
     for(const l of g.items){
       assert.ok(l.work&&l.question.endsWith('？'),l.name)
       assert.ok(l.search.includes(l.work.toLowerCase()))
-      assert.equal(l.branch,g.branch)
+      assert.equal(l.parent,g)
+      assert.ok(Number.isFinite(l.x)&&Number.isFinite(l.y))
     }
   }
   for (const term of ['蓝晒','李萨如','元胞自动机','哥特式','影像诗','气氛','事件谱','交互']) {
@@ -32,11 +33,29 @@ test('Research questions stay reachable by name, object and URL without ambiguou
 test('Each path and seminar connects multiple fields and refers to a university catalog where applicable',()=>{
   for (const names of [...data.leads.map(l=>l.anchors),...data.seminars.map(s=>s[5])]){
     for (const name of names) assert.ok(data.byName.has(name),name)
-    assert.ok(new Set(names.map(name=>data.byName.get(name).branch)).size>1,names.join(' / '))
+    assert.ok(new Set(names.map(name=>data.byName.get(name).parent.parent)).size>1,names.join(' / '))
   }
   for(const [,q,i,code,title] of data.seminars) {
     assert.ok(q.endsWith('？')&&title&&code)
     assert.match(data.catalogs[i][1],/^https:\/\/catalog\./)
+  }
+})
+test('Every visible branch, topic and reading has a real image or a labeled original illustration',()=>{
+  const nodes=[...data.lookup.values()]
+  assert.equal(new Set(data.levels.flat()).size,nodes.length)
+  for(const n of nodes){
+    const [file,title,credit,href]=data.figure(n)
+    assert.ok(file&&title&&credit,n.id)
+    if (file.startsWith('blob:')) {
+      assert.match(credit,/原创示意图/)
+    } else {
+      assert.ok(statSync(new URL('../'+file,import.meta.url)).size>1000,file)
+      if(href)assert.equal(new URL(href).protocol,'https:')
+    }
+  }
+  for(const g of data.groups){
+    const images=new Set(g.items.map(n=>data.figure(n)[0]))
+    assert.ok(images.size>1,'Missing visual distinction in '+g.name)
   }
 })
 test('The hosted tree uses no private note or social account links',()=>{

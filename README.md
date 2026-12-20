@@ -2,18 +2,22 @@
 
 ## [艺术树 · 研究选题地图](https://sichaozhang1112.github.io/art-studio/tree.html)
 
-先选问题，暂不排课。全树有 13 个分支、140 个专题和 682 个研究入口。每个入口列出一个具体案例和一个问题。专题附学术资料、创作者或馆藏入口。
+所有内容在同一棵橡树上。枝头有 13 个分支、142 个专题与 690 个图像细目，树根两旁各有一叠图版，分别放着 8 个跨媒介研究问题和 18 门候选研讨课。
 
-- [七条跨分支线索](https://sichaozhang1112.github.io/art-studio/tree.html#map)连起知觉、测量、生成、时间、行动、记忆和材料。
-- [细目索引](https://sichaozhang1112.github.io/art-studio/tree.html#index)按地域与时代、审美和理论、媒介、研究方法等展开。可搜索艺术家、作品、方向与关键词，也可打开全景长图下载 SVG。
-- [18 门候选研讨课](https://sichaozhang1112.github.io/art-studio/tree.html#seminars)以独立选题连接研究方向。英文课名与编号参照 [UC San Diego 视觉艺术](https://catalog.ucsd.edu/courses/VIS.html)、[UC San Diego 音乐](https://catalog.ucsd.edu/courses/MUS.html)和[伊利诺伊大学艺术史](https://catalog.illinois.edu/courses-of-instruction/arth/)。中文题目和问题是本项目拟定的，不表示某季正式开课。
-- [选题夹](https://sichaozhang1112.github.io/art-studio/tree.html#saved)在当前浏览器保存选择，可导出 Markdown。离线使用时用浏览器打开 `tree.html`。
+- 用滚轮或双指缩放，拖动画布。点大图会移近局部，点作品会在原处打开图像、研究对象与问题。点击图像放大，左右键切换同枝图版。
+- 用「展开全树」同时看所有细目。再次点击或按 Home 回到总览。搜索结果和选题夹都能直接定位到树上的图。
+- 点「选入」保存细目或研讨课。选题夹可导出 Markdown，记录留在当前浏览器。
+- 整个目录下载后，双击 `tree.html` 即可离线使用。馆藏网站和参考文献需要联网。
 
-艺术史的分期和类别存在争议。这份索引有取舍，相邻与交叉关系供选题使用，不能据此断言影响或继承。
+分期和类别供查找使用，不能据此断言影响或继承。英文课号和原名来自 [UC San Diego 视觉艺术](https://catalog.ucsd.edu/courses/VIS.html)、[UC San Diego 音乐](https://catalog.ucsd.edu/courses/MUS.html)和[伊利诺伊大学艺术史](https://catalog.illinois.edu/courses-of-instruction/arth/)。中文题目为本项目拟定，实际开课以学校为准。
 
-### 图版与校验
+### 图像来源
 
-七张题图在浏览器内生成。分支旁读图版可点击放大，作品信息附在图下。新增开放图像取自大都会博物馆的[王翚及助手](https://www.metmuseum.org/art/collection/search/49156)、[《列王纪》插页](https://www.metmuseum.org/art/collection/search/452117)、[梵高](https://www.metmuseum.org/art/collection/search/436535)、[德加](https://www.metmuseum.org/art/collection/search/436141)与[希腊陶缸](https://www.metmuseum.org/art/collection/search/247377)馆藏。运行 `node --test tree/map.test.mjs` 检查索引、关联和私有来源隔离。
+横、竖两幅橡树是内置 imagegen 绘制的植物插图。每项都有图片。缺少适用原作图版时，采用其他作品、文献照片或程序绘制的原创示意图。以图下注明的实际作品和作者为准。「图版出处」可查看当前画面的来源。圆框与小图取局部，点开细目恢复图像比例。
+
+- 开放馆藏与摄影资料的作者、机构、链接和许可见 [历史与风格图版](tree/past-images.js)、[审美及媒介图版](tree/form-images.js)、[并置研究图版](tree/compare.js)和[主枝图版](tree/art/sources.js)。主要来源包括 Wikimedia Commons、[克利夫兰艺术博物馆](https://www.clevelandart.org/open-access)、[美国国家美术馆](https://www.nga.gov/terms-and-notices)、[大都会艺术博物馆](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)。作品和照片保留各自许可。CC BY / CC BY-SA 的版本及署名见对应条目。
+- [现代媒介示意](tree/modern-plates.js)、[观念图版](tree/interpret.js)和[研究题图](tree/plates.js)用代码生成。缩略拼图 `tree/art/contact.jpg` 取自各项图版，按细目、研究问题、候选课排列，沿用各原图的署名与许可。
+- 运行 `node --test tree/map.test.mjs` 检查层级、图像、索引和资料隔离。
 
 ## 旧版季度资料
 

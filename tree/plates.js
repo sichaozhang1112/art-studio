@@ -182,6 +182,19 @@ function studyPlate(index) {
     path(thread,paper,2.3)
   }
 
+  if (index === 7) {
+    rect(0,0,720,288,'#113539')
+    ;[paper, red].forEach((color,r)=>{
+      for(let j=0;j<42;j++){
+        path(series(128,n=>{
+          const t=n/127, envelope=sin(t*PI)
+          const y=142+(r?1:-1)*envelope*(82*cos(11*t+j*.018)+22*sin(t*26+j*.03))+(j-22)*1.07
+          return (n?'L':'M')+point(56+605*t,y)
+        }),color,.68,.76)
+      }
+      for(let k=0;k<=18;k++)ring(55+k*34,r?264:25,k%(r?2:3)===0?4:1.4,color)
+    })
+  }
   body += `<filter id="${id}grain"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3" seed="${index+3}" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="720" height="288" filter="url(#${id}grain)" opacity=".24"/>`
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 288" width="720" height="288">${body}</svg>`
 }
